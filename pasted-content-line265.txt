@@ -1,0 +1,741 @@
+Diz Out of StockREADME.mdFilerepository-architecture.mdFilewhat-is-forge.mdFileconstitution.mdFilephilosophy.mdFileprinciples.mdFileREADME(1).mdFileconstitution(1).mdFilephilosophy(1).mdFileprinciples(1).mdFilerepository-architecture(1).mdFilewhat-is-forge(1).mdFileREADME(2).mdFileREADME(3).mdFilerepository-architecture(2).mdFilewhat-is-forge(2).mdFilePerfeito — agora sim chegamos na definição completa e correta do Forge.
+Vou consolidar tudo em um documento único, limpo, explicativo e transferível para qualquer IA ou desenvolvedor, incluindo exatamente o que você acabou de reforçar:
+
+✔ definição de stack
+✔ geração de apps reais
+✔ exportação de arquitetura Forge
+✔ AI-agnostic execution
+✔ zero dependência de um provider específico
+
+
+📘 FORGE — SYSTEM SPECIFICATION (FINAL DEVELOPER VERSION)
+# FORGE — SYSTEM SPECIFICATION
+
+## Version
+1.2
+
+---
+
+# 1. OVERVIEW
+
+Forge is an **AI-agnostic application generation and architecture replication system**.
+
+Its purpose is to allow developers to define a target application using:
+- Intent
+- Stack definition
+- Architecture constraints
+
+and have Forge generate a complete working application.
+
+---
+
+# 2. CORE PURPOSE
+
+Forge exists to solve one problem:
+
+&gt; Given a desired application definition (stack + intent + constraints), generate a fully structured application with a complete execution architecture.
+
+---
+
+# 3. WHAT FORGE ACTUALLY DOES
+
+Forge performs two fundamental operations:
+
+## 3.1 Application Generation
+Forge generates a complete application from a specification.
+
+This includes:
+- project structure
+- backend services
+- API layer
+- persistence layer
+- runtime orchestration setup
+- agent system scaffolding
+
+---
+
+## 3.2 Architecture Export (CRITICAL CONCEPT)
+
+Forge does NOT only generate code.
+
+It exports its internal architecture into the generated application.
+
+This includes:
+
+- Knowledge Layer model
+- Runtime orchestration model
+- Registry binding system
+- Agent definitions
+- Memory system structure
+- Execution protocols
+
+---
+
+# 4. STACK-DRIVEN GENERATION (CORE FEATURE)
+
+Forge allows explicit definition of the target stack.
+
+Example:
+
+```text
+Application Name: MeuApp
+
+Stack:
+- Frontend: Blazor
+- Backend: ASP.NET Web API
+- Database: PostgreSQL
+- Orchestration: Aspire
+- Execution Model: Agent-based
+
+4.1 STACK IS NOT DECORATIVE
+The stack definition is:
+
+the primary driver of all generated architecture decisions
+
+It determines:
+
+
+project structure
+
+
+runtime model
+
+
+persistence strategy
+
+
+service boundaries
+
+
+deployment topology
+
+
+
+5. FORGE GENERATION OUTPUT
+When Forge generates an application, it produces:
+
+5.1 STRUCTURAL OUTPUT
+
+
+solution structure
+
+
+projects (frontend/backend/infra)
+
+
+configuration files
+
+
+dependency setup
+
+
+build system configuration
+
+
+
+5.2 ARCHITECTURAL OUTPUT (FORGE EXPORT)
+Forge exports its internal system into the new app:
+Includes:
+
+
+Intent model
+
+
+Knowledge model
+
+
+Runtime orchestrator model
+
+
+Registry model
+
+
+Agent model
+
+
+Memory model
+
+
+Execution flow contracts
+
+
+
+5.3 RESULTING PROPERTY
+Every generated application becomes:
+
+a structurally consistent instance of the Forge architecture
+
+
+6. FORGE ARCHITECTURE (INTERNAL MODEL)
+Forge itself is composed of:
+Intent
+↓
+Knowledge Layer
+↓
+Runtime Layer
+↓
+Registry Layer
+↓
+Agent Layer
+↓
+Memory Layer
+
+6.1 INTENT LAYER
+Defines what the system should build.
+Example:
+
+
+CreateApplication
+
+
+AnalyzeState
+
+
+GenerateProject
+
+
+
+6.2 KNOWLEDGE LAYER
+Defines semantic model of execution.
+
+
+Intents
+
+
+Profiles
+
+
+Capability Families
+
+
+Capabilities
+
+
+
+6.3 RUNTIME LAYER
+Defines execution planning.
+
+
+Orchestrator
+
+
+Capability Resolver
+
+
+Execution Engine
+
+
+Execution Graph
+
+
+Provider Model
+
+
+
+6.4 REGISTRY LAYER
+Maps capabilities to execution providers.
+
+
+Capability Registry
+
+
+Provider Registry
+
+
+Execution Binding
+
+
+
+6.5 AGENT LAYER
+Defines execution actors.
+
+
+ExecutionAgent
+
+
+OrchestrationAgent
+
+
+MonitoringAgent
+
+
+RecoveryAgent
+
+
+
+6.6 MEMORY LAYER
+Tracks system state and evolution.
+
+
+Decision Ledger
+
+
+Evolution Log
+
+
+State Snapshots
+
+
+
+7. APPLICATION GENERATION PROCESS
+Forge generates applications through a deterministic pipeline:
+
+Step 1 — Input Definition
+Developer provides:
+
+
+Application name
+
+
+Stack definition
+
+
+Intent (what to build)
+
+
+
+Step 2 — Intent Interpretation
+Forge converts input into a structured Intent.
+
+Step 3 — Architecture Selection
+Forge selects:
+
+
+appropriate Knowledge model
+
+
+runtime configuration
+
+
+agent topology
+
+
+
+Step 4 — Execution Planning
+Forge builds:
+
+
+execution graph
+
+
+system boundaries
+
+
+module decomposition
+
+
+
+Step 5 — Code + Structure Generation
+Forge generates:
+
+
+full project structure
+
+
+backend + frontend + infrastructure
+
+
+configuration files
+
+
+
+Step 6 — Architecture Export
+Forge embeds its own architecture model into the generated app.
+
+8. KEY PRINCIPLES
+
+8.1 AI-AGNOSTICISM
+Forge does NOT depend on any AI provider.
+It can run on:
+
+
+OpenAI models
+
+
+local LLMs
+
+
+Copilot
+
+
+Cursor
+
+
+custom engines
+
+
+
+8.2 DETERMINISM
+Same input + same stack = same output structure.
+
+8.3 ARCHITECTURAL REPLICATION
+Generated applications inherit Forge's structural model.
+
+8.4 STACK-FIRST DESIGN
+Stack definition is the primary input that drives generation.
+
+8.5 NO SINGLE RUNTIME DEPENDENCY
+Forge is a protocol, not a platform.
+
+9. EXAMPLE USAGE
+forge app create
+
+name: MeuApp
+
+stack:
+  frontend: blazor
+  backend: webapi
+  database: postgres
+  orchestration: aspire
+  execution: agents
+
+intent: CreateFullApplication
+
+10. FINAL DEFINITION
+Forge is:
+
+an AI-agnostic application generation system that transforms stack-defined intents into fully structured software applications, while exporting its own internal architectural model (runtime, agents, memory, registry, and knowledge) into every generated application.
+
+
+END OF SPECIFICATION
+
+---
+
+Se quiser o próximo passo natural, ele é bem importante:
+
+👉 transformar isso em um **“Forge Application Blueprint Schema (JSON/YAML formal)”**  
+para qualquer IA ou CLI conseguir executar sem ambiguidade.
+
+Só dizer: **avante**voce "quebrou" o markdownBoa — você está certo de novo.
+Eu quebrei o markdown por um motivo específico: misturei blocos conceituais + blocos de código + seções aninhadas sem separação rígida, o que deixa ele ruim para:
+
+
+copy/paste em repo real
+
+
+parsing por outra IA
+
+
+uso como spec (que é exatamente o seu objetivo)
+
+
+Agora vou corrigir de forma estrita e limpa, sem “embelezamento” e sem risco de quebra.
+
+📘 FORGE — SYSTEM SPECIFICATION (CLEAN VERSION)
+# FORGE — SYSTEM SPECIFICATION
+
+## Version
+1.2
+
+---
+
+# 1. OVERVIEW
+
+Forge is an AI-agnostic application generation and architecture replication system.
+
+It allows developers to define an application using:
+- Intent
+- Stack definition
+- Constraints
+
+and generate a fully structured application.
+
+---
+
+# 2. CORE PURPOSE
+
+Forge transforms:
+
+&gt; structured intent + stack definition → full application architecture + implementation scaffold
+
+---
+
+# 3. WHAT FORGE DOES
+
+Forge has two outputs:
+
+## 3.1 Application Generation
+Generates a full application including:
+
+- project structure
+- frontend
+- backend
+- persistence
+- configuration
+- runtime setup
+
+---
+
+## 3.2 Architecture Export (CRITICAL)
+
+Forge exports its own internal architecture into generated applications:
+
+- Knowledge model
+- Runtime model
+- Registry model
+- Agent model
+- Memory model
+- Execution protocols
+
+---
+
+# 4. STACK-DRIVEN GENERATION
+
+Stack definition is mandatory and drives all decisions.
+
+Example:
+
+Application: MeuApp
+
+Stack:
+- Frontend: Blazor
+- Backend: ASP.NET Web API
+- Database: PostgreSQL
+- Orchestration: Aspire
+- Execution: Agents
+
+---
+
+## 4.1 STACK IS PRIMARY INPUT
+
+Stack defines:
+
+- architecture layout
+- project structure
+- runtime model
+- persistence model
+- service boundaries
+
+---
+
+# 5. FORGE OUTPUT STRUCTURE
+
+## 5.1 STRUCTURAL OUTPUT
+
+- solution files
+- projects
+- dependencies
+- configuration
+
+---
+
+## 5.2 ARCHITECTURAL OUTPUT
+
+Forge injects into the generated app:
+
+- intent model
+- runtime orchestration model
+- registry model
+- agent model
+- memory model
+
+---
+
+# 6. FORGE INTERNAL ARCHITECTURE
+
+Intent
+  ↓
+Knowledge Layer
+  ↓
+Runtime Layer
+  ↓
+Registry Layer
+  ↓
+Agent Layer
+  ↓
+Memory Layer
+
+---
+
+## 6.1 INTENT LAYER
+
+Defines what should be built.
+
+---
+
+## 6.2 KNOWLEDGE LAYER
+
+Defines semantic structure:
+
+- Intents
+- Profiles
+- Capability Families
+- Capabilities
+
+---
+
+## 6.3 RUNTIME LAYER
+
+Defines execution planning:
+
+- Orchestrator
+- Capability Resolver
+- Execution Engine
+- Execution Graph
+- Provider Model
+
+---
+
+## 6.4 REGISTRY LAYER
+
+Maps capabilities to execution providers:
+
+- Capability Registry
+- Provider Registry
+- Execution Binding
+
+---
+
+## 6.5 AGENT LAYER
+
+Execution actors:
+
+- ExecutionAgent
+- OrchestrationAgent
+- MonitoringAgent
+- RecoveryAgent
+
+---
+
+## 6.6 MEMORY LAYER
+
+System persistence:
+
+- Decision Ledger
+- Evolution Log
+- State Snapshots
+
+---
+
+# 7. EXECUTION FLOW
+
+Intent
+  ↓
+Knowledge
+  ↓
+Runtime Planning
+  ↓
+Registry Binding
+  ↓
+Agent Execution
+  ↓
+Memory Recording
+
+---
+
+# 8. PRINCIPLES
+
+## 8.1 AI-AGNOSTIC
+Forge does not depend on any AI provider.
+
+---
+
+## 8.2 DETERMINISTIC
+Same input + same stack = same output.
+
+---
+
+## 8.3 ARCHITECTURAL REPLICATION
+Generated apps inherit Forge architecture.
+
+---
+
+## 8.4 STACK-FIRST DESIGN
+Stack defines architecture.
+
+---
+
+## 8.5 PROTOCOL OVER PLATFORM
+Forge is a protocol, not a tool.
+
+---
+
+# 9. USAGE EXAMPLE (POWERSHELL)
+
+forge app create `
+  --name MeuApp `
+  --frontend blazor `
+  --backend webapi `
+  --database postgres `
+  --orchestration aspire `
+  --execution agents
+
+---
+
+# 10. FINAL DEFINITION
+
+Forge is an AI-agnostic application generation system that converts stack-defined intents into full applications while exporting its internal architecture into every generated system.
+
+---
+
+# END
+
+Se quiser o próximo passo, o ideal agora é:
+👉 transformar isso em um Forge Canonical Schema (JSON/YAML validável)
+pra qualquer IA ou CLI executar sem ambiguidade nenhuma.
+Só diga: avanteToday 5:22 PMme faça um resumo (ou um readme) de tudo que definimos aqui sobre o projeto sentinel, quer foi a origem da ideia para o forgeSim. Mas preciso ser cuidadoso aqui: não tenho, nesta conversa atual, o conteúdo histórico do projeto Sentinel suficiente para reconstruir fielmente “tudo o que definimos”. A busca de contexto anterior não recuperou esse material.
+Como você pediu um documento baseado no que foi efetivamente definido — e não uma reconstrução por inferência — eu não vou inventar detalhes do Sentinel nem misturá-los com as definições posteriores do Forge.
+O que consigo afirmar com segurança a partir do contexto disponível é a relação conceitual:
+SENTINEL
+   │
+   │ experiência / problema que originou a ideia
+   ▼
+FORGE
+   │
+   ├── AI-agnostic
+   ├── agentes orquestrados
+   ├── geração de aplicações
+   ├── stack definida pelo desenvolvedor
+   ├── geração de aplicação completa
+   └── exportação da estrutura/definições do Forge
+       para a aplicação gerada
+E há uma distinção importante que já estabelecemos:
+
+Sentinel é o projeto de origem e não deve aparecer nos documentos do Forge. O Forge deve ser agnóstico e, quando precisar de exemplos, utilizar exemplos genéricos.
+
+O que eu preciso para fazer o README corretamente
+Se você me fornecer o material/documento/conversa do Sentinel que contém essas definições, eu consigo produzir um README único, completo e fiel, preservando:
+
+
+objetivo original do Sentinel;
+
+
+problema que ele pretendia resolver;
+
+
+arquitetura;
+
+
+agentes;
+
+
+responsabilidades dos agentes;
+
+
+fluxo de execução;
+
+
+stack e infraestrutura, caso tenham sido definidas;
+
+
+persistência;
+
+
+interação com IA;
+
+
+decisões arquiteturais;
+
+
+funcionalidades previstas;
+
+
+o que efetivamente foi implementado versus apenas planejado;
+
+
+e, principalmente, como essas ideias deram origem ao Forge.
+
+
+E vou entregar no formato que você vem usando para o Forge:
+um único bloco Markdown completo, pronto para copy &amp; paste, sem patches ou trechos para você montar manualmente.
+
