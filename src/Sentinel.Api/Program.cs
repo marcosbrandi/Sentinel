@@ -13,7 +13,7 @@ if (!builder.Environment.IsDevelopment()
         "AuthGateway:Issuer is not configured. Refusing to start outside Development until Auth-Gateway login is wired.");
 }
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 

@@ -22,9 +22,16 @@ hunting the rare book "Rock Raro Volume 1". Activity-driven, not CRUD.
 - Architecture foundation merged to `master` on 2026-12-13 via PR #1, merge
   commit `4e6a9deb` (branch `foundation/architecture` kept): documents, ADRs
   and the .NET 11 scaffold, CI green on the merged head.
-- Branch `docs/domain-decisions` (this branch) records domain decisions
-  Q1–Q16 in `docs/domain/decisions.md`. It is **not merged**; merge is a
-  separate owner decision.
+- Domain decisions Q1–Q16 merged via PR #2 (merge commit `28a25ea6`) and
+  defaults D1–D4 via PR #3 (merge commit `3b154546`, current `master` head).
+- Branch `feat/domain-persistence` (this branch, **not merged**) implements
+  slice 1, domain and persistence, approved by the owner on 2026-12-13:
+  Workspace (one per user, iss + sub), Collection, Search (Q3–Q6, Q8, Q11,
+  D1, D2), Listing with inbox states (Q7, Q9), PriceHistory (Q13), ApiKey
+  hash-only (Q16, D4); EF Core/PostgreSQL with the initial migration,
+  soft delete (Q14), UUIDv7, snake_case, partial unique indexes and
+  RESTRICT foreign keys; domain tests for the applicable Q/D rules. No UI,
+  no Worker execution, no provider, no new endpoints, no auth wiring.
 
 ## Decisions (owner, 2026-12-13)
 
@@ -89,6 +96,7 @@ ready for them.
 
 ## Next steps
 
-Owner review and merge decision for the domain-decisions PR; then
-construction slices with owner approval, item by item (domain, persistence,
-use cases, Discogs provider, UI), each with green CI on its exact head.
+Owner review and merge decision for slice 1 (domain/persistence); then
+construction slices with owner approval, item by item (use cases/API,
+Discogs provider + Worker, inbox/UI, daily digest, public API key API),
+each with green CI on its exact head.
