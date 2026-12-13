@@ -52,7 +52,7 @@ new-listing and price-drop detection, inbox, Api as single write entry point,
 no Repository Pattern / AutoMapper / MediatR, FluentValidation, native DI,
 use-case oriented design.
 
-## Domain decisions (owner, 2026-12-13, Q1–Q16)
+## Domain decisions (owner, 2026-12-13, Q1–Q16, defaults D1–D4)
 
 Full text in `docs/domain/decisions.md`. Summary: one private Workspace per
 user (Q1); open registration via Auth-Gateway, Workspace created on entry
@@ -72,9 +72,14 @@ results (Listings/alerts), e.g. Rockpedia monitoring a Title (Q16). Q5, Q6 and Q
 supersede the README's earlier max-price field, per-Search provider
 selection and optional per-Search email.
 
-Still open (proposals, not decided): initial threshold values, initial run
-frequency, digest time of day/timezone, and Q16 details (API key owner,
-fine scopes, rate limits, webhooks).
+Defaults (owner, 2026-12-13; initial values only, all editable): new Search
+price-drop threshold 5% or R$ 10, whichever hits first, editable per Search
+(D1); new Search runs once a day, editable per Search (D2); daily digest at
+07:00 in the user's timezone, editable per user (D3); API key belongs to the
+user/Workspace, not the integrating application (D4).
+
+Still open (proposals, not decided): Q16 details beyond D4 — fine scopes,
+rate limits, webhooks.
 
 ## Deferred final phase (not decided now)
 
