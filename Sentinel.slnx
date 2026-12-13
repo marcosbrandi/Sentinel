@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sentinel.Api/Sentinel.Api.csproj" />
+    <Project Path="src/Sentinel.AppHost/Sentinel.AppHost.csproj" />
+    <Project Path="src/Sentinel.Application/Sentinel.Application.csproj" />
+    <Project Path="src/Sentinel.Domain/Sentinel.Domain.csproj" />
+    <Project Path="src/Sentinel.Infrastructure/Sentinel.Infrastructure.csproj" />
+    <Project Path="src/Sentinel.Web/Sentinel.Web.csproj" />
+    <Project Path="src/Sentinel.Worker/Sentinel.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sentinel.Domain.Tests/Sentinel.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

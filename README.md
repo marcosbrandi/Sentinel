@@ -7,6 +7,17 @@ online marketplaces for rare items based on configured searches, and notifies
 the collector when new listings appear or prices drop — so you never miss the
 item you've been hunting for.
 
+> **Architecture foundation (2026-12-13):** Sentinel follows the same
+> architecture as its sibling repositories (Rockpedia, Auth-Gateway,
+> AI-Gateway): .NET 11, Aspire + Docker in DEV, PostgreSQL, Clean
+> Architecture + Vertical Slices + lightweight CQRS, Blazor WASM + MudBlazor
+> behind a Sentinel-owned BFF with Auth-Gateway login, mandatory CI on
+> `master`, code and UI in English. Decisions are recorded in
+> [`docs/architecture/`](docs/architecture/README.md); where this README's
+> older text conflicts (SQLite v1, Blazor SSR, five projects), the ADRs win
+> and the older choices are superseded. Project state lives in
+> [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md).
+
 ---
 
 ## Table of Contents
@@ -115,8 +126,8 @@ diagram says so.
 | **Architecture pattern** | Vertical Slice |
 | **API style** | Minimal APIs |
 | **ORM** | EF Core (with migrations) |
-| **Database (v1)** | SQLite |
-| **UI framework** | Blazor Web App (SSR) |
+| **Database** | PostgreSQL (ADR-002; supersedes SQLite v1) |
+| **UI framework** | Blazor WebAssembly + MudBlazor behind a BFF (ADR-003; supersedes Blazor SSR) |
 | **Background processing** | Separate Worker service |
 | **Write entry point** | API is the single entry point for all writes |
 | **Validation** | FluentValidation |
@@ -134,7 +145,7 @@ diagram says so.
 
 The **Core** project knows nothing about infrastructure:
 
-- It does not know about SQLite, EF Core, eBay, Mercado Livre, or SMTP.
+- It does not know about PostgreSQL, EF Core, eBay, Mercado Livre, or SMTP.
 - It knows only **contracts** (interfaces, entities, DTOs).
 
 This means the domain logic is testable in isolation and portable across
@@ -175,21 +186,23 @@ a single use case.
 Sentinel.sln
 /src
     Sentinel.Api              ← Minimal API (single write entry point)
-    Sentinel.Web              ← Blazor SSR (dashboard + inbox UI)
+    Sentinel.Web              ← Blazor WASM + MudBlazor (dashboard + inbox UI)
     Sentinel.Worker           ← Background service (scheduled scanning)
-    Sentinel.Core             ← Domain (entities, interfaces, DTOs)
+    Sentinel.Domain           ← Domain (entities, contracts)
     Sentinel.Infrastructure   ← Persistence, search providers, email
 /tests
 ```
 
-**Five projects**, each with a clear responsibility:
+**Seven projects** (ADR-004, superseding the earlier five), each with a clear responsibility:
 
 | Project | Responsibility |
 |---|---|
 | `Sentinel.Api` | HTTP endpoints (Minimal APIs), request handling, validation |
-| `Sentinel.Web` | Blazor SSR frontend — activity dashboard, inbox, search management |
+| `Sentinel.Web` | Blazor WASM + MudBlazor frontend — activity dashboard, inbox, search management |
+| `Sentinel.Application` | Use cases (vertical slices), ports, validation |
+| `Sentinel.AppHost` | Aspire orchestration for DEV (PostgreSQL, Api, Web) |
 | `Sentinel.Worker` | Background service that runs searches on a schedule |
-| `Sentinel.Core` | Domain entities, interfaces, DTOs — no infrastructure dependencies |
+| `Sentinel.Domain` | Domain entities and contracts — no infrastructure dependencies |
 | `Sentinel.Infrastructure` | EF Core `DbContext`, search provider implementations, email sender |
 
 ---
@@ -201,8 +214,8 @@ Sentinel.sln
 | 1 | **Vertical Slice** over Layered | Each feature is self-contained. Easier to navigate, test, and evolve. |
 | 2 | **Minimal APIs** over Controllers | Less boilerplate. Native to ASP.NET Core. Pairs well with Vertical Slice. |
 | 3 | **EF Core** with migrations | Standard, well-supported ORM for .NET. No need for a custom data layer. |
-| 4 | **SQLite** for v1 | Zero-config, single-file, perfect for a local-first collector tool. Can migrate to PostgreSQL later. |
-| 5 | **Blazor SSR** for UI | Server-side rendering, no JS framework, .NET end-to-end. Rich interactivity via Blazor Server. |
+| 4 | **PostgreSQL** | Same database as the sibling repositories, provisioned by Aspire in DEV. Supersedes the earlier SQLite v1 choice (ADR-002). |
+| 5 | **Blazor WASM + MudBlazor + BFF** for UI | Same UI stack as Rockpedia; login via Auth-Gateway, tokens never reach the browser. Supersedes the earlier Blazor SSR choice (ADR-003). |
 | 6 | **Separate Worker** | Scanning marketplaces is I/O-bound and long-running. Keeps the web app responsive. |
 | 7 | **API as single write entry point** | All writes go through the API. The Worker and Web both call the API. Consistency and validation in one place. |
 | 8 | **No Repository Pattern** | `DbContext` is the repository. Wrapping it adds noise. |
@@ -389,10 +402,10 @@ magnifying glass (search/discovery).
 
 ### Phase 0 — Foundation
 
-- [ ] Solution structure (`Sentinel.sln` + 5 projects)
+- [x] Solution structure (`Sentinel.slnx` + Domain/Application/Infrastructure/Api/Web/Worker/AppHost)
 - [ ] Core domain entities (Workspace, Collection, Search, Listing)
 - [ ] `ISearchProvider` contract
-- [ ] EF Core + SQLite setup with initial migration
+- [ ] EF Core + PostgreSQL setup with initial migration
 - [ ] DI registration
 
 ### Phase 1 — Domain
@@ -447,17 +460,10 @@ magnifying glass (search/discovery).
 
 ## Playbook
 
-This repository contains a **playbook** — a set of documents that define how
-Sentinel is built. The playbook lives in [`playbook/`](playbook/).
-
-**Reading order:**
-
-1. [`playbook/index.md`](playbook/index.md) — Start here
-2. [`playbook/product-plan.md`](playbook/product-plan.md) — Product vision
-3. [`playbook/architecture.md`](playbook/architecture.md) — Architecture decisions
-4. [`playbook/domain-model.md`](playbook/domain-model.md) — Domain entities
-5. [`playbook/execution/execution-state.md`](playbook/execution/execution-state.md) — Current status
-6. [`playbook/execution/current-phase.md`](playbook/execution/current-phase.md) — What's being done now
+Architecture decisions live in [`docs/architecture/`](docs/architecture/)
+(ADRs) and the project memory in [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md).
+The legacy `playbook/` drafts are historical and are not carried into new
+code.
 
 ---
 
