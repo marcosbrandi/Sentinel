@@ -1,9 +1,8 @@
 # Sentinel domain decisions
 
-Decided by the owner item by item on 2026-12-13 (Q1–Q16). These decisions
-govern the domain construction slices. Anything not listed here is still
-open; numeric defaults named at the end are proposals pending the owner's
-decision, not decided values.
+Decided by the owner item by item on 2026-12-13 (Q1–Q16, plus defaults
+D1–D4). These decisions govern the domain construction slices. Anything not
+listed here is still open.
 
 ## Q1 — Workspace ownership
 
@@ -102,14 +101,32 @@ item from its Title catalog and read the results. Decided scope: the API
 key can create a Search and read results (Listings and alerts). Nothing
 beyond that scope is decided yet.
 
+## Defaults (owner, 2026-12-13, D1–D4)
+
+Defaults are only the initial values a new record starts with. Every one of
+them is editable and customizable afterwards; none of them is a fixed rule.
+
+### D1 — Initial price-drop threshold
+
+A new Search starts with a price-drop threshold of 5% or R$ 10, whichever
+is reached first (Q8). Editable per Search.
+
+### D2 — Initial run frequency
+
+A new Search starts running once a day (Q11). Editable per Search.
+
+### D3 — Daily digest time
+
+The daily email digest (Q10) is sent at 07:00 in the user's timezone.
+Editable per user.
+
+### D4 — API key ownership
+
+An API key belongs to the user/Workspace, not to the integrating
+application (Q16). The decided scope is unchanged: create a Search and read
+results.
+
 ## Still open (proposals, not decided)
 
-Numeric defaults were not decided on 2026-12-13 and remain pending the
-owner's decision:
-
-- Initial price-drop threshold values (percentage and amount) for a new
-  Search (Q8).
-- Initial run frequency for a new Search (Q11).
-- Time of day and timezone handling for the daily email digest (Q10).
-- Integration API (Q16): who owns an API key (user or Workspace), fine
-  scopes beyond create-Search/read-results, rate limits, and webhooks.
+- Integration API (Q16): fine scopes beyond create-Search/read-results,
+  rate limits, and webhooks.
