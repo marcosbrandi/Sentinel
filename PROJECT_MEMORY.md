@@ -15,14 +15,16 @@ hunting the rare book "Rock Raro Volume 1". Activity-driven, not CRUD.
 
 - Public, MIT. Default branch `master` (renamed from `main` on 2026-12-13 by
   owner decision). Ruleset "master protection" active: pull request required,
-  0 required approvals, force-push and deletion blocked. Actions workflow
-  permissions read-only; fork workflows require approval for all external
-  contributors; secret scanning and push protection enabled.
-- `master` at `cff82da8` is documentation-only (README, empty `playbook/`,
-  `legacy.zip`, calendar and pasted-content files). No code, no CI yet.
-- Branch `foundation/architecture` (this branch) carries the architecture
-  foundation: documents, ADRs and the .NET 11 scaffold. It is **not merged**;
-  merge is a separate owner decision.
+  0 required approvals, required status checks `dotnet-build`, `dotnet-test`
+  and `docker-build`, force-push and deletion blocked, no bypass. Actions
+  workflow permissions read-only; fork workflows require approval for all
+  external contributors; secret scanning and push protection enabled.
+- Architecture foundation merged to `master` on 2026-12-13 via PR #1, merge
+  commit `4e6a9deb` (branch `foundation/architecture` kept): documents, ADRs
+  and the .NET 11 scaffold, CI green on the merged head.
+- Branch `docs/domain-decisions` (this branch) records domain decisions
+  Q1–Q15 in `docs/domain/decisions.md`. It is **not merged**; merge is a
+  separate owner decision.
 
 ## Decisions (owner, 2026-12-13)
 
@@ -50,6 +52,27 @@ new-listing and price-drop detection, inbox, Api as single write entry point,
 no Repository Pattern / AutoMapper / MediatR, FluentValidation, native DI,
 use-case oriented design.
 
+## Domain decisions (owner, 2026-12-13, Q1–Q15)
+
+Full text in `docs/domain/decisions.md`. Summary: one private Workspace per
+user (Q1); open registration via Auth-Gateway, Workspace created on entry
+(Q2); Collection optional (Q3); any keyword matches, excluded terms block
+(Q4); no maximum-price filter, price only alerts on drops (Q5); all
+providers always, Search does not select providers (Q6); Listing identity is
+provider + external ID, no cross-provider merging (Q7); price-drop threshold
+parameterizable per Search, percentage and money amount, whichever hits
+first (Q8); inbox states new/read/ignored/saved, ignored returns on a price
+drop within the threshold (Q9); daily email digest, no email per listing
+(Q10); run frequency parameterizable per Search (Q11); Discogs is the first
+provider (Q12); history kept forever, including price history (Q13); soft
+delete (Q14); same pages for every role, no separate admin area (Q15,
+resolving the former pending proposal in `AGENTS.md`). Q5, Q6 and Q10
+supersede the README's earlier max-price field, per-Search provider
+selection and optional per-Search email.
+
+Still open (proposals, not decided): initial threshold values, initial run
+frequency, and digest time of day/timezone.
+
 ## Deferred final phase (not decided now)
 
 Local-machine validation, hosting/HML/PRD delivery, and which Auth-Gateway
@@ -58,6 +81,6 @@ ready for them.
 
 ## Next steps
 
-Owner review and merge decision for the foundation PR; then construction
-slices with owner approval, item by item (domain, persistence, use cases,
-providers, UI), each with green CI on its exact head.
+Owner review and merge decision for the domain-decisions PR; then
+construction slices with owner approval, item by item (domain, persistence,
+use cases, Discogs provider, UI), each with green CI on its exact head.
