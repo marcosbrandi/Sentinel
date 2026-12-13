@@ -4,7 +4,14 @@ using Sentinel.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 // Fail closed outside Development until Auth-Gateway login is wired:
-// the foundation scaffold exposes no write endpoints at all.
+// without an issuer configured, the scaffold refuses to start rather
+// than serve anything beyond a local development run.
+if (!builder.Environment.IsDevelopment()
+    && string.IsNullOrWhiteSpace(builder.Configuration["AuthGateway:Issuer"]))
+{
+    throw new InvalidOperationException(
+        "AuthGateway:Issuer is not configured. Refusing to start outside Development until Auth-Gateway login is wired.");
+}
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 

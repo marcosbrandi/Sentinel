@@ -402,10 +402,10 @@ magnifying glass (search/discovery).
 
 ### Phase 0 — Foundation
 
-- [ ] Solution structure (`Sentinel.sln` + 5 projects)
+- [x] Solution structure (`Sentinel.slnx` + Domain/Application/Infrastructure/Api/Web/Worker/AppHost)
 - [ ] Core domain entities (Workspace, Collection, Search, Listing)
 - [ ] `ISearchProvider` contract
-- [ ] EF Core + SQLite setup with initial migration
+- [ ] EF Core + PostgreSQL setup with initial migration
 - [ ] DI registration
 
 ### Phase 1 — Domain
@@ -460,17 +460,10 @@ magnifying glass (search/discovery).
 
 ## Playbook
 
-This repository contains a **playbook** — a set of documents that define how
-Sentinel is built. The playbook lives in [`playbook/`](playbook/).
-
-**Reading order:**
-
-1. [`playbook/index.md`](playbook/index.md) — Start here
-2. [`playbook/product-plan.md`](playbook/product-plan.md) — Product vision
-3. [`playbook/architecture.md`](playbook/architecture.md) — Architecture decisions
-4. [`playbook/domain-model.md`](playbook/domain-model.md) — Domain entities
-5. [`playbook/execution/execution-state.md`](playbook/execution/execution-state.md) — Current status
-6. [`playbook/execution/current-phase.md`](playbook/execution/current-phase.md) — What's being done now
+Architecture decisions live in [`docs/architecture/`](docs/architecture/)
+(ADRs) and the project memory in [`PROJECT_MEMORY.md`](PROJECT_MEMORY.md).
+The legacy `playbook/` drafts are historical and are not carried into new
+code.
 
 ---
 

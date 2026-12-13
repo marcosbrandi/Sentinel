@@ -5,9 +5,7 @@ RUN dotnet restore src/Sentinel.Web/Sentinel.Web.csproj
 COPY src/Sentinel.Web/ src/Sentinel.Web/
 RUN dotnet publish src/Sentinel.Web/Sentinel.Web.csproj --configuration Release --no-restore --output /app/publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
-WORKDIR /app
-ENV ASPNETCORE_HTTP_PORTS=8080
+FROM nginx:1.27-alpine AS runtime
+COPY src/Sentinel.Web/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/publish/wwwroot/ /usr/share/nginx/html/
 EXPOSE 8080
-COPY --from=build /app/publish/ ./
-ENTRYPOINT ["dotnet", "Sentinel.Web.dll"]
