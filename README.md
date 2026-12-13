@@ -112,7 +112,7 @@ Search
 
 Every Search runs against all enabled providers (Discogs first) and has no
 maximum-price filter. Notification is a daily email digest. Domain
-decisions Q1–Q15 (2026-12-13) live in
+decisions Q1–Q16 (2026-12-13) live in
 [`docs/domain/decisions.md`](docs/domain/decisions.md).
 ```
 

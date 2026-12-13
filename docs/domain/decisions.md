@@ -1,6 +1,6 @@
 # Sentinel domain decisions
 
-Decided by the owner item by item on 2026-12-13 (Q1–Q15). These decisions
+Decided by the owner item by item on 2026-12-13 (Q1–Q16). These decisions
 govern the domain construction slices. Anything not listed here is still
 open; numeric defaults named at the end are proposals pending the owner's
 decision, not decided values.
@@ -94,6 +94,14 @@ The same pages, routes and endpoints serve every role; only what is
 editable or shown changes. There is no separate admin area. This resolves
 the proposal that was pending in `AGENTS.md` — it is now a decided rule.
 
+## Q16 — Public integration API with API key
+
+Sentinel exposes a public integration API authenticated by API key, for
+other applications. Example: Rockpedia can create a Search to monitor an
+item from its Title catalog and read the results. Decided scope: the API
+key can create a Search and read results (Listings and alerts). Nothing
+beyond that scope is decided yet.
+
 ## Still open (proposals, not decided)
 
 Numeric defaults were not decided on 2026-12-13 and remain pending the
@@ -103,3 +111,5 @@ owner's decision:
   Search (Q8).
 - Initial run frequency for a new Search (Q11).
 - Time of day and timezone handling for the daily email digest (Q10).
+- Integration API (Q16): who owns an API key (user or Workspace), fine
+  scopes beyond create-Search/read-results, rate limits, and webhooks.

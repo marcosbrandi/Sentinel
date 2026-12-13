@@ -23,7 +23,7 @@ hunting the rare book "Rock Raro Volume 1". Activity-driven, not CRUD.
   commit `4e6a9deb` (branch `foundation/architecture` kept): documents, ADRs
   and the .NET 11 scaffold, CI green on the merged head.
 - Branch `docs/domain-decisions` (this branch) records domain decisions
-  Q1–Q15 in `docs/domain/decisions.md`. It is **not merged**; merge is a
+  Q1–Q16 in `docs/domain/decisions.md`. It is **not merged**; merge is a
   separate owner decision.
 
 ## Decisions (owner, 2026-12-13)
@@ -52,7 +52,7 @@ new-listing and price-drop detection, inbox, Api as single write entry point,
 no Repository Pattern / AutoMapper / MediatR, FluentValidation, native DI,
 use-case oriented design.
 
-## Domain decisions (owner, 2026-12-13, Q1–Q15)
+## Domain decisions (owner, 2026-12-13, Q1–Q16)
 
 Full text in `docs/domain/decisions.md`. Summary: one private Workspace per
 user (Q1); open registration via Auth-Gateway, Workspace created on entry
@@ -66,12 +66,15 @@ drop within the threshold (Q9); daily email digest, no email per listing
 (Q10); run frequency parameterizable per Search (Q11); Discogs is the first
 provider (Q12); history kept forever, including price history (Q13); soft
 delete (Q14); same pages for every role, no separate admin area (Q15,
-resolving the former pending proposal in `AGENTS.md`). Q5, Q6 and Q10
+resolving the former pending proposal in `AGENTS.md`); public integration
+API authenticated by API key, scoped to creating a Search and reading
+results (Listings/alerts), e.g. Rockpedia monitoring a Title (Q16). Q5, Q6 and Q10
 supersede the README's earlier max-price field, per-Search provider
 selection and optional per-Search email.
 
 Still open (proposals, not decided): initial threshold values, initial run
-frequency, and digest time of day/timezone.
+frequency, digest time of day/timezone, and Q16 details (API key owner,
+fine scopes, rate limits, webhooks).
 
 ## Deferred final phase (not decided now)
 
