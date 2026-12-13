@@ -61,7 +61,7 @@ Sentinel monitors online marketplaces for items a collector is looking for.
 - Runs configured **Searches** on a schedule via a background **Worker**.
 - Queries multiple **Search Providers** (eBay, Discogs, Mercado Livre, etc.).
 - Detects **new listings** and **price drops** on previously seen items.
-- Delivers notifications through an **Inbox-style** UI and optional email.
+- Delivers notifications through an **Inbox-style** UI and a daily email digest.
 - Organizes searches into **Collections** (e.g., Rock Collection, Vintage
   Hi-Fi, Sci-Fi Books).
 
@@ -96,7 +96,7 @@ Listings
 |---|---|---|
 | **Workspace** | The top-level container for a collector. | "Marcos's Workspace" |
 | **Collection** | An organizational grouping of related searches. | 🎸 Rock Collection, 📻 Vintage Hi-Fi, 📚 Sci-Fi Books |
-| **Search** | A configured search with keywords, target providers, price limits, and notification preferences. | "Rock Raro Volume 1" with keywords ["Rock Raro", "Wagner Xavier", "Volume 1"] |
+| **Search** | A configured search with keywords, excluded terms, a price-drop threshold, and a run frequency. Runs against all providers; no maximum-price filter (see `docs/domain/decisions.md`). | "Rock Raro Volume 1" with keywords ["Rock Raro", "Wagner Xavier", "Volume 1"] |
 | **Listing** | A result returned by a provider — a specific item listing on a marketplace. | "Rock Raro Vol.1 — Mercado Livre — R$ 220" |
 
 A **Search** is richer than a simple keyword list. It encapsulates:
@@ -104,11 +104,16 @@ A **Search** is richer than a simple keyword list. It encapsulates:
 ```
 Search
 ├── Name              "Rock Raro Volume 1"
-├── Keywords          ["Rock Raro", "Wagner Xavier", "Volume 1"]
-├── Providers         ☑ Mercado Livre  ☑ Estante Virtual  ☑ OLX  ☐ eBay
-├── Max Price         R$ 300
-├── Notify Email      Yes
+├── Keywords          ["Rock Raro", "Wagner Xavier", "Volume 1"]  (any matches)
+├── Excluded terms    ["PDF", "copy"]  (block a match)
+├── Price-drop alert  percentage and/or amount, whichever hits first
+├── Run frequency     per Search
 └── Status            Active / Paused
+
+Every Search runs against all enabled providers (Discogs first) and has no
+maximum-price filter. Notification is a daily email digest. Domain
+decisions Q1–Q16 (2026-12-13) live in
+[`docs/domain/decisions.md`](docs/domain/decisions.md).
 ```
 
 ---
@@ -428,16 +433,16 @@ magnifying glass (search/discovery).
 - [ ] Provider orchestration (parallel queries with timeout)
 - [ ] New listing detection (dedup against history)
 - [ ] Price drop detection
-- [ ] Email notification on new listings / price drops
+- [ ] Daily email digest of new listings / price drops (no email per listing)
 
 ### Phase 4 — Search Providers
 
+- [ ] DiscogsProvider (first provider, Q12)
 - [ ] MercadoLivreProvider
 - [ ] EstanteVirtualProvider
 - [ ] OlxProvider
 - [ ] GoogleProvider
 - [ ] eBayProvider
-- [ ] DiscogsProvider
 - [ ] Provider health monitoring (success rate, latency, error tracking)
 
 ### Phase 5 — Web UI
@@ -453,7 +458,7 @@ magnifying glass (search/discovery).
 - [ ] Provider failure recovery and retry policies
 - [ ] Rate limiting per provider
 - [ ] Search scheduling (intervals per search)
-- [ ] Notification preferences (email, UI only, digest)
+- [ ] Notification preferences (daily digest decided, Q10)
 - [ ] Internationalization (i18n) — terms in English, future support for PT-BR
 
 ---

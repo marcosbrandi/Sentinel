@@ -38,9 +38,9 @@ already decide.
 - Use-case oriented design, not CRUD: features are actions (Create, Run,
   Pause, Resume, Mark as Read), organized as vertical slices.
 - MudBlazor is the standard component library for Web pages and layouts.
-- Proposal pending the owner's decision (not yet decided for Sentinel):
-  same pages and routes for every role, only what is editable/shown
-  changes, with no separate admin area.
+- Same pages, routes and endpoints for every role; only what is
+  editable/shown changes, with no separate admin area (domain decision
+  Q15, decided 2026-12-13; see `docs/domain/decisions.md`).
 - Legacy content (`legacy.zip`, playbook drafts) is never carried into new
   code. New code is written fresh against the decided architecture.
 - Tokens never reach the browser. The browser gets only a Secure HttpOnly
