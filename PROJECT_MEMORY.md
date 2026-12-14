@@ -22,9 +22,17 @@ hunting the rare book "Rock Raro Volume 1". Activity-driven, not CRUD.
 - Architecture foundation merged to `master` on 2026-12-13 via PR #1, merge
   commit `4e6a9deb` (branch `foundation/architecture` kept): documents, ADRs
   and the .NET 11 scaffold, CI green on the merged head.
-- Branch `docs/domain-decisions` (this branch) records domain decisions
-  Q1–Q16 in `docs/domain/decisions.md`. It is **not merged**; merge is a
-  separate owner decision.
+- Domain decisions Q1–Q16 were merged via PR #2 (merge commit `28a25ea6`);
+  defaults D1–D4 via PR #3 (merge commit `3b154546`, current `master` head).
+- PR #4 (`feat/domain-persistence`) is open and unmerged. Its current head
+  at this audit is `f783251f415272fe925140ae9099d5531dd4b046`; slice 1 adds
+  domain entities, EF Core/PostgreSQL persistence, initial migration and
+  domain tests. CI run #19 passed on that exact head. Owner review still has
+  an unresolved currency-comparison correctness blocker; see below.
+- PR #5 (`docs/rockpedia-title-release-integration`) is open and unmerged;
+  it records the future Rockpedia integration direction and this memory
+  maintenance policy. CI run #17 passed on its current head
+  `39a2fc8cc65932ce12b954f398da7da6704d7fa1`.
 
 ## Decisions (owner, 2026-12-13)
 
@@ -89,9 +97,12 @@ ready for them.
 
 ## Next steps
 
-Owner review and merge decision for the domain-decisions PR; then
-construction slices with owner approval, item by item (domain, persistence,
-use cases, Discogs provider, UI), each with green CI on its exact head.
+Next: resolve the currency-comparison blocker in PR #4, update its tests
+and memory, and rerun CI on the exact resulting head. PR #5 is a documentation
+change ready for owner review; keep it open until the owner explicitly
+approves merge. After both Sentinel PRs are settled, review Rockpedia PR #31
+and synchronize the cross-repository memory. Continue construction only in
+owner-approved slices, each with green CI on its exact head.
 
 
 ## Future Rockpedia integration (owner decision, 2026-12-14)
@@ -144,3 +155,24 @@ Maintenance rules:
 This is an ongoing working rule for future project work. It does not create
 an autonomous background watcher; updates are made as project changes are
 performed through the available repository workflow.
+
+
+## Slice 1 review status — currency threshold issue (2026-12-14)
+
+PR #4 (`feat/domain-persistence`) remains open and unmerged. The current
+head is `f783251f415272fe925140ae9099d5531dd4b046`; GitHub Actions run #19
+completed successfully for that exact SHA. Passing CI does not clear the
+following domain correctness blocker.
+
+`Search.IsPriceDrop` applies the absolute amount threshold without receiving
+or checking listing currency. `Listing.ApplyObservedPrice` has the observed
+currency but passes only numeric prices to Search. A listing priced in a
+currency different from `ThresholdCurrency` can therefore incorrectly
+trigger the configured monetary threshold. The amount threshold must only
+apply when the compared currency matches the configured threshold currency.
+Behavior for missing or changed currencies must also be explicitly defined
+and tested before approval. The current code does not implement this fix.
+
+PR #5 (`docs/rockpedia-title-release-integration`) remains open and unmerged;
+GitHub Actions run #17 passed on head
+`39a2fc8cc65932ce12b954f398da7da6704d7fa1`.
