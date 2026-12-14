@@ -57,7 +57,27 @@ public sealed class DomainRulesTests
     public void Search_PriceDropThreshold_PercentOrAmountWhicheverFirst(
         decimal previous, decimal current, bool expected)
     {
-        Assert.Equal(expected, NewSearch().IsPriceDrop(previous, current)); // Q8/D1
+        Assert.Equal(expected, NewSearch().IsPriceDrop(previous, current, "BRL")); // Q8/D1
+    }
+
+    [Fact]
+    public void Search_AmountThresholdAppliesOnlyInConfiguredCurrency()
+    {
+        var search = NewSearch();
+        search.SetPriceDropThreshold(100m, 10m, "BRL", Now);
+
+        Assert.True(search.IsPriceDrop(100m, 89m, "BRL"));
+        Assert.False(search.IsPriceDrop(100m, 89m, "USD"));
+        Assert.False(search.IsPriceDrop(100m, 89m, null));
+    }
+
+    [Fact]
+    public void Search_PercentageThresholdIsIndependentOfConfiguredAmountCurrency()
+    {
+        var search = NewSearch();
+        search.SetPriceDropThreshold(5m, 10m, "BRL", Now);
+
+        Assert.True(search.IsPriceDrop(100m, 94m, "USD"));
     }
 
     [Fact]
@@ -97,6 +117,36 @@ public sealed class DomainRulesTests
         listing.Save(Now);
         Assert.Equal(InboxState.Saved, listing.State);
         Assert.Equal(3, listing.PriceHistory.Count); // Q13: history kept
+    }
+
+    [Fact]
+    public void Listing_DoesNotAlertWhenObservedCurrencyIsMissing()
+    {
+        var search = NewSearch();
+        var listing = new Listing(search.Id, "Discogs", "ext-missing", "Title",
+            "https://example.invalid/item", 100m, "BRL", Now);
+
+        var alert = listing.ApplyObservedPrice(80m, null, search, Now);
+
+        Assert.False(alert);
+        Assert.Equal("BRL", listing.Currency); // retain last known display currency
+        Assert.Null(listing.PriceHistory[^1].Currency); // observation itself has no currency
+    }
+
+    [Fact]
+    public void Listing_DoesNotAlertWhenObservedCurrencyChanges()
+    {
+        var search = NewSearch();
+        var listing = new Listing(search.Id, "Discogs", "ext-change", "Title",
+            "https://example.invalid/item", 100m, "BRL", Now);
+
+        var changedCurrency = listing.ApplyObservedPrice(50m, "USD", search, Now);
+        var sameCurrencyDrop = listing.ApplyObservedPrice(40m, "USD", search, Now);
+
+        Assert.False(changedCurrency); // do not compare BRL with USD
+        Assert.True(sameCurrencyDrop); // percentage threshold applies within USD
+        Assert.Equal("USD", listing.Currency);
+        Assert.Equal("USD", listing.PriceHistory[^1].Currency);
     }
 
     [Fact]
