@@ -72,14 +72,26 @@ public sealed class Listing : Entity
     {
         ArgumentNullException.ThrowIfNull(search);
         var previousPrice = CurrentPrice;
+        var previousCurrency = Currency;
+        var observedCurrency = string.IsNullOrWhiteSpace(currency)
+            ? null
+            : currency.Trim().ToUpperInvariant();
+
         CurrentPrice = price;
-        Currency = string.IsNullOrWhiteSpace(currency) ? Currency : currency.Trim().ToUpperInvariant();
+        Currency = observedCurrency ?? Currency;
         LastSeenAtUtc = nowUtc;
         EndedAtUtc = null;
-        _priceHistory.Add(new PriceHistory(Id, price, Currency, nowUtc));
+        _priceHistory.Add(new PriceHistory(Id, price, observedCurrency, nowUtc));
         Touch(nowUtc);
 
-        var alert = previousPrice is not null && search.IsPriceDrop(previousPrice.Value, price);
+        // A percentage comparison is meaningful only when both observations
+        // have the same known currency; never compare prices across currencies.
+        var sameKnownCurrency = previousCurrency is not null
+            && observedCurrency is not null
+            && string.Equals(previousCurrency, observedCurrency, StringComparison.OrdinalIgnoreCase);
+        var alert = previousPrice is not null
+            && sameKnownCurrency
+            && search.IsPriceDrop(previousPrice.Value, price, observedCurrency);
         if (alert && State == InboxState.Ignored)
             State = InboxState.New;
         return alert;
