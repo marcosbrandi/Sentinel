@@ -68,7 +68,7 @@ provider (Q12); history kept forever, including price history (Q13); soft
 delete (Q14); same pages for every role, no separate admin area (Q15,
 resolving the former pending proposal in `AGENTS.md`); public integration
 API authenticated by API key, scoped to creating a Search and reading
-results (Listings/alerts), e.g. Rockpedia monitoring a Title (Q16). Q5, Q6 and Q10
+results (Listings/alerts), e.g. Rockpedia monitoring a `Title` or a `Release` (Q16). Q5, Q6 and Q10
 supersede the README's earlier max-price field, per-Search provider
 selection and optional per-Search email.
 
@@ -92,3 +92,28 @@ ready for them.
 Owner review and merge decision for the domain-decisions PR; then
 construction slices with owner approval, item by item (domain, persistence,
 use cases, Discogs provider, UI), each with green CI on its exact head.
+
+
+## Future Rockpedia integration (owner decision, 2026-12-14)
+
+Sentinel is being developed initially as an independent repository/product,
+but its planned long-term role is to become a feature of Rockpedia. This is
+an explicit product and integration direction; it does not mean that the
+repositories are being merged now.
+
+The monitoring target is strictly limited to Rockpedia catalog entities
+`Title` and `Release`. Sentinel must not monitor `Artist`, `Person` or
+`Song` directly. Any relationship to those entities is indirect, through a
+monitored Title or Release.
+
+The future Rockpedia integration API must therefore accept a Rockpedia
+`Title` or `Release` identifier as the monitoring target. The existing Q16
+integration capability (API-key-authenticated creation of Searches and
+reading Listings/alerts) must be shaped around these two target types.
+Preserve Sentinel's own domain and data ownership; integration details such
+as identifier representation, lifecycle synchronization, fine-grained
+API scopes, rate limits and webhooks remain to be designed.
+
+Until that integration is implemented, Sentinel's independent collector
+workflow remains valid. Do not interpret this direction as authorization
+to merge repositories or as a decision to monitor other Rockpedia entities.
