@@ -102,26 +102,31 @@ Discogs provider + Worker, inbox/UI, daily digest, public API key API),
 each with green CI on its exact head.
 
 
-## Slice 1 review status — currency threshold issue (2026-12-14)
+## Slice 1 review status — currency-safe price thresholds (2026-12-14)
 
-PR #4 (`feat/domain-persistence`) remains open and unmerged. The code-only
-head `8021f0bf724c174ca0c35ad1a51a8d8e76eec2ce` had a completed successful
-GitHub Actions run (`Validate Sentinel development scaffold`, run #15).
-A subsequent memory-only commit moved the PR head to
-`3fe05d492f67215869da996ea4aca1058fb6777c`; no workflow run was returned
-for that new exact head at the time of this update.
+PR #4 (`feat/domain-persistence`) remains open and unmerged. The initial
+review found that the absolute amount threshold was applied without checking
+the listing currency against `ThresholdCurrency`.
 
-Owner-side review identified a correctness blocker before merge:
-`Search.IsPriceDrop` applies the absolute amount threshold without receiving
-or checking the listing currency. `Listing.ApplyObservedPrice` has the
-observed currency but passes only the numeric prices to the Search. A listing
-priced in a currency different from `ThresholdCurrency` can therefore
-incorrectly trigger the configured monetary threshold. The percentage
-threshold can remain currency-independent; the amount threshold must only
-apply when the compared currency matches the configured threshold currency.
-Define and test behavior for missing or changed currencies as well.
+The issue has now been corrected on this PR branch:
+- `Search.IsPriceDrop` receives the observed listing currency.
+- The percentage threshold remains currency-independent, but is evaluated
+  only when both price observations have the same known currency.
+- The absolute amount threshold applies only when the listing currency
+  matches `ThresholdCurrency`.
+- `Listing.ApplyObservedPrice` suppresses the comparison when the observed
+  currency is missing or differs from the previous observation. It still
+  records the observation; a missing currency is retained as null in that
+  PriceHistory row, while the Listing keeps its last known currency value.
+- Domain tests cover matching/mismatching/missing currencies, percentage
+  threshold behavior in a non-configured currency, and changed/missing
+  currency observations.
 
-This is a review finding, not yet a code fix. Do not mark slice 1 approved
-or merge PR #4 until the issue is corrected and the exact updated head has
-green required checks. A formal GitHub REQUEST_CHANGES review could not be
-submitted because the linked account is the PR author.
+Implementation commits: `ccd8aa52e00d85818ffa36f3bf54330c3db733dc`,
+`3679e4df9c3aeea2a3757655ecc8cf367acf38db`, and
+`5f488d90cb4885568d6fcbb725978ad1105daee7`.
+
+This correction is implemented but not yet validated on the exact latest PR
+head. Do not merge PR #4 until its required checks complete successfully and
+the updated slice is reviewed. A formal GitHub REQUEST_CHANGES review could
+not be submitted because the linked account is the PR author.
