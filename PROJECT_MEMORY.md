@@ -100,3 +100,25 @@ Owner review and merge decision for slice 1 (domain/persistence); then
 construction slices with owner approval, item by item (use cases/API,
 Discogs provider + Worker, inbox/UI, daily digest, public API key API),
 each with green CI on its exact head.
+
+
+## Slice 1 review status — currency threshold issue (2026-12-14)
+
+PR #4 (`feat/domain-persistence`) remains open and unmerged. Its exact
+head `8021f0bf724c174ca0c35ad1a51a8d8e76eec2ce` had a completed successful
+GitHub Actions run (`Validate Sentinel development scaffold`, run #15).
+
+Owner-side review identified a correctness blocker before merge:
+`Search.IsPriceDrop` applies the absolute amount threshold without receiving
+or checking the listing currency. `Listing.ApplyObservedPrice` has the
+observed currency but passes only the numeric prices to the Search. A listing
+priced in a currency different from `ThresholdCurrency` can therefore
+incorrectly trigger the configured monetary threshold. The percentage
+threshold can remain currency-independent; the amount threshold must only
+apply when the compared currency matches the configured threshold currency.
+Define and test behavior for missing or changed currencies as well.
+
+This is a review finding, not yet a code fix. Do not mark slice 1 approved
+or merge PR #4 until the issue is corrected and the exact updated head has
+green required checks. A formal GitHub REQUEST_CHANGES review could not be
+submitted because the linked account is the PR author.
