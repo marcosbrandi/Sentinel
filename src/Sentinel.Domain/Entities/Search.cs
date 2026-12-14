@@ -64,18 +64,24 @@ public sealed class Search : Entity
     }
 
     /// <summary>
-    /// Q8: a drop alerts when the percentage or the money amount threshold
-    /// is reached first. Amount comparison assumes the listing currency
-    /// equals <see cref="ThresholdCurrency"/>.
+    /// Q8: a drop alerts when either the percentage threshold or the
+    /// currency-matched amount threshold is reached. The caller must ensure
+    /// both observations use the same known currency.
     /// </summary>
-    public bool IsPriceDrop(decimal previousPrice, decimal currentPrice)
+    public bool IsPriceDrop(decimal previousPrice, decimal currentPrice, string? listingCurrency)
     {
-        if (previousPrice <= 0 || currentPrice >= previousPrice)
+        if (previousPrice <= 0 || currentPrice >= previousPrice
+            || string.IsNullOrWhiteSpace(listingCurrency))
             return false;
+
         var drop = previousPrice - currentPrice;
         var dropPercent = drop / previousPrice * 100m;
-        return dropPercent >= PriceDropThresholdPercent
-            || drop >= PriceDropThresholdAmount;
+        var reachesPercentThreshold = dropPercent >= PriceDropThresholdPercent;
+        var reachesAmountThreshold = string.Equals(
+            listingCurrency.Trim(), ThresholdCurrency, StringComparison.OrdinalIgnoreCase)
+            && drop >= PriceDropThresholdAmount;
+
+        return reachesPercentThreshold || reachesAmountThreshold;
     }
 
     public void SetPriceDropThreshold(decimal percent, decimal amount, string currency, DateTimeOffset nowUtc)
