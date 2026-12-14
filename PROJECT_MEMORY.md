@@ -104,9 +104,12 @@ each with green CI on its exact head.
 
 ## Slice 1 review status — currency threshold issue (2026-12-14)
 
-PR #4 (`feat/domain-persistence`) remains open and unmerged. Its exact
+PR #4 (`feat/domain-persistence`) remains open and unmerged. The code-only
 head `8021f0bf724c174ca0c35ad1a51a8d8e76eec2ce` had a completed successful
 GitHub Actions run (`Validate Sentinel development scaffold`, run #15).
+A subsequent memory-only commit moved the PR head to
+`3fe05d492f67215869da996ea4aca1058fb6777c`; no workflow run was returned
+for that new exact head at the time of this update.
 
 Owner-side review identified a correctness blocker before merge:
 `Search.IsPriceDrop` applies the absolute amount threshold without receiving
