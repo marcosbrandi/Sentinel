@@ -72,3 +72,13 @@ already decide.
 3. Update `PROJECT_MEMORY.md` and the relevant README/ADR before handoff.
 4. Record exact branch, SHA, changed files, validation evidence and remaining
    gates, and state whether anything is still running.
+
+## UI standard — shared across the ecosystem (owner, 2026-12-17)
+
+All of the owner's projects follow the same MudBlazor UI pattern:
+
+- MudBlazor is the component library for pages, layouts, navigation, forms, tables, dialogs and dashboard visualizations.
+- The home page is a MudBlazor dashboard component — statistics with charts and stat cards, expandable and filterable, with drill-down — not a static landing page.
+- The app bar shows the logged-in user icon/menu at the top-right (profile, settings, sign out). Before Auth-Gateway login lands, the Development-only admin-mode toggle occupies that role; afterwards the logged-in role decides what is editable.
+- Same pages, routes and endpoints for Admin, regular user and Visitor — the only difference is what is editable or shown; never a separate admin area.
+- All code and UI text in English, always and without exception; localization is a future stage.
