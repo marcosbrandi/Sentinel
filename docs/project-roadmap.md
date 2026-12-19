@@ -2,7 +2,7 @@
 
 **Baseline date:** 2026-12-19  
 **Canonical branch:** `master`  
-**Tracking issue:** to be linked when created  
+**Tracking issue:** [#9](https://github.com/marcosbrandi/Sentinel/issues/9)  
 **Status:** Initial baseline; estimates are provisional and distinguish merged foundation from open implementation PRs.
 
 ## Purpose and measurement rules
