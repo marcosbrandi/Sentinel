@@ -22,9 +22,27 @@ hunting the rare book "Rock Raro Volume 1". Activity-driven, not CRUD.
 - Architecture foundation merged to `master` on 2026-12-13 via PR #1, merge
   commit `4e6a9deb` (branch `foundation/architecture` kept): documents, ADRs
   and the .NET 11 scaffold, CI green on the merged head.
-- Branch `docs/domain-decisions` (this branch) records domain decisions
-  Q1–Q16 in `docs/domain/decisions.md`. It is **not merged**; merge is a
-  separate owner decision.
+- Domain decisions Q1–Q16 merged via PR #2 (merge commit `28a25ea6`) and
+  defaults D1–D4 via PR #3 (merge commit `3b154546`, current `master` head).
+- Branch `feat/domain-persistence` (this branch, **not merged**) implements
+  slice 1, domain and persistence, approved by the owner on 2026-12-13:
+  Workspace (one per user, iss + sub), Collection, Search (Q3–Q6, Q8, Q11,
+  D1, D2), Listing with inbox states (Q7, Q9), PriceHistory (Q13), ApiKey
+  hash-only (Q16, D4); EF Core/PostgreSQL with the initial migration,
+  soft delete (Q14), UUIDv7, snake_case, partial unique indexes and
+  RESTRICT foreign keys; domain tests for the applicable Q/D rules. No UI,
+  no Worker execution, no provider, no new endpoints, no auth wiring.
+- PR #4 is open and unmerged at HEAD
+  `8f4c6f509b602584d803073ce6320c7dcafebd00`. Its currency-safe price
+  threshold correction is implemented and all required GitHub Actions checks
+  passed on that exact SHA in run #24 (`dotnet-test`, `dotnet-build`,
+  `docker-build`). This is validation evidence, not merge approval.
+- PR #5 (`docs/rockpedia-title-release-integration`) is open and unmerged
+  at HEAD `ad02bf57df0e06ec7b70bc3d5954ac63c153389b`; CI run #20 passed on
+  that exact SHA. It records the future Rockpedia integration direction.
+- RockPedia PR #31, which records the corresponding future Sentinel feature
+  and Title/Release-only scope, was merged on 2026-12-14 with merge commit
+  `fd62443eb2bd00e8207f50630a278b549f222f2a`.
 
 ## Decisions (owner, 2026-12-13)
 
@@ -68,9 +86,9 @@ provider (Q12); history kept forever, including price history (Q13); soft
 delete (Q14); same pages for every role, no separate admin area (Q15,
 resolving the former pending proposal in `AGENTS.md`); public integration
 API authenticated by API key, scoped to creating a Search and reading
-results (Listings/alerts), e.g. Rockpedia monitoring a Title (Q16). Q5, Q6 and Q10
-supersede the README's earlier max-price field, per-Search provider
-selection and optional per-Search email.
+results (Listings/alerts), e.g. Rockpedia monitoring a Title or Release
+(Q16). Q5, Q6 and Q10 supersede the README's earlier max-price field,
+per-Search provider selection and optional per-Search email.
 
 Defaults (owner, 2026-12-13; initial values only, all editable): new Search
 price-drop threshold 5% or R$ 10, whichever hits first, editable per Search
@@ -89,6 +107,40 @@ ready for them.
 
 ## Next steps
 
-Owner review and merge decision for the domain-decisions PR; then
-construction slices with owner approval, item by item (domain, persistence,
-use cases, Discogs provider, UI), each with green CI on its exact head.
+Owner review and merge decision for slice 1 (domain/persistence); then
+construction slices with owner approval, item by item (use cases/API,
+Discogs provider + Worker, inbox/UI, daily digest, public API key API), each
+with green CI on its exact head. PR #4's currency correction has passed CI;
+the owner review and explicit merge decision are still outstanding. PR #5
+also remains open pending owner decision.
+
+## Slice 1 review status — currency-safe price thresholds (2026-12-16)
+
+PR #4 (`feat/domain-persistence`) remains open and unmerged. The initial
+review found that the absolute amount threshold was applied without checking
+the listing currency against `ThresholdCurrency`.
+
+The issue is corrected on this PR branch:
+- `Search.IsPriceDrop` receives the observed listing currency.
+- The percentage threshold remains currency-independent, but is evaluated
+  only when both price observations have the same known currency.
+- The absolute amount threshold applies only when the listing currency
+  matches `ThresholdCurrency`.
+- `Listing.ApplyObservedPrice` suppresses the comparison when the observed
+  currency is missing or differs from the previous observation. It still
+  records the observation; a missing currency is retained as null in that
+  PriceHistory row, while the Listing keeps its last known currency value.
+- Domain tests cover matching/mismatching/missing currencies, percentage
+  threshold behavior in a non-configured currency, and changed/missing
+  currency observations.
+
+Implementation commits: `ccd8aa52e00d85818ffa36f3bf54330c3db733dc`,
+`3679e4df9c3aeea2a3757655ecc8cf367acf38db`, and
+`5f488d90cb4885568d6fcbb725978ad1105daee7`. The resulting PR HEAD is
+`8f4c6f509b602584d803073ce6320c7dcafebd00`; GitHub Actions run #24
+(`49288365023`) completed successfully on this exact SHA, with all three
+required jobs (`dotnet-test`, `dotnet-build`, `docker-build`) successful.
+
+A formal GitHub REQUEST_CHANGES review could not be submitted because the
+linked account is the PR author. CI success does not replace owner review or
+authorize merge. Keep PR #4 open until the owner explicitly decides.

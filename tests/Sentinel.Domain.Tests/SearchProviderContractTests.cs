@@ -7,7 +7,7 @@ public sealed class SearchProviderContractTests
     [Fact]
     public void SearchResult_CarriesProviderListingsAndHealth()
     {
-        var listing = new Listing("ext-1", "Rock Raro Volume 1", "https://example.invalid/item", 220m, "BRL");
+        var listing = new ProviderListing("ext-1", "Rock Raro Volume 1", "https://example.invalid/item", 220m, "BRL");
         var result = new SearchResult("Mercado Livre", [listing], TimeSpan.FromMilliseconds(520), true, null);
 
         Assert.True(result.Success);

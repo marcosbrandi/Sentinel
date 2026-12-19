@@ -16,9 +16,9 @@ public sealed record SearchDefinition(string Name, IReadOnlyList<string> Keyword
 
 public sealed record SearchResult(
     string Provider,
-    IReadOnlyList<Listing> Listings,
+    IReadOnlyList<ProviderListing> Listings,
     TimeSpan Elapsed,
     bool Success,
     string? Error);
 
-public sealed record Listing(string ExternalId, string Title, string Url, decimal? Price, string? Currency);
+public sealed record ProviderListing(string ExternalId, string Title, string Url, decimal? Price, string? Currency);
