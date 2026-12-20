@@ -92,3 +92,17 @@ ready for them.
 Owner review and merge decision for the domain-decisions PR; then
 construction slices with owner approval, item by item (domain, persistence,
 use cases, Discogs provider, UI), each with green CI on its exact head.
+
+
+## Roadmap governance — adopted 2026-12-19
+
+- Canonical progress document: `docs/project-roadmap.md`; tracking issue: [#9](https://github.com/marcosbrandi/Sentinel/issues/9).
+- After every completed activity, update the roadmap and issue before starting the next activity. Record activity/phase/overall estimates, exact branch and SHA, PR/merge evidence, exact-SHA CI, validation level, next queue and decision history.
+- Open PRs and branch-only domain decisions are not integrated. Distinguish design, implementation, test, runtime validation and production readiness.
+- Percentages are provisional estimates until recalibrated against acceptance criteria. Preserve owner decisions and explicit deferrals, including local/HML/PRD gates.
+
+## Independent project governance
+
+This repository owns its roadmap, priorities, architecture, acceptance and releases. Connected projects retain independent governance. Track dependencies as contracts and integration risks, not authority over another project's backlog. Verify partner delivery against evidence in the owning repository.
+
+After each completed activity, update the detailed roadmap and tracking issue, and synchronize the compact phase/percentage summary and roadmap link in the master README via PR. Do not treat open PRs or unverified runtime work as completed.

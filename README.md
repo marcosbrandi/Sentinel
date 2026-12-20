@@ -20,6 +20,26 @@ item you've been hunting for.
 
 ---
 
+## Project progress overview
+
+**Estimated overall progress: 22%.** This is an early-stage estimate; no end-to-end monitoring workflow is complete.
+
+| Phase | Progress |
+|---|---:|
+| Architecture and repository foundation | 100% |
+| Domain decisions and core model | 40% |
+| PostgreSQL persistence | 35% |
+| API and application use cases | 5% |
+| Background Worker and scheduling | 0% |
+| Search provider framework | 0% |
+| Inbox, notifications and Blazor UI | 0% |
+| Identity, isolation and ecosystem integrations | 10% |
+| Runtime, security and production readiness | 20% |
+
+Detailed activities, evidence, priorities and acceptance criteria: [Project roadmap](docs/project-roadmap.md).
+
+---
+
 ## Table of Contents
 
 1. [Origin](#origin)
