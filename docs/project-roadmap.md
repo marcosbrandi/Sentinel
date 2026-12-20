@@ -5,6 +5,12 @@
 **Tracking issue:** [#9](https://github.com/marcosbrandi/Sentinel/issues/9)  
 **Status:** Initial baseline; estimates are provisional and distinguish merged foundation from open implementation PRs.
 
+## Project autonomy and README synchronization
+
+This project owns its scope, architecture, priorities, roadmap, acceptance criteria and releases independently. Other projects are integration partners, not governance authorities. Record cross-project dependencies as versioned contracts, risks and integration status; each owner validates its own deliverables with repository evidence. Contract changes require coordination, not unilateral changes to another project's priorities.
+
+After each completed activity, update this roadmap and its tracking issue. Keep the master README's compact phase/percentage table and roadmap link synchronized with this document; do not duplicate task details there. Update the README through a PR, respecting branch protection. Percentages remain estimates, not production-readiness claims.
+
 ## Purpose and measurement rules
 
 Sentinel is an activity-driven marketplace monitoring service for collectors. Users define Searches; a Worker queries pluggable providers, detects new listings and price drops, and delivers activity through an inbox and daily digest. It is not a generic CRUD application.
