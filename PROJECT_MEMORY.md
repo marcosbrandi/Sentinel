@@ -92,3 +92,29 @@ ready for them.
 Owner review and merge decision for the domain-decisions PR; then
 construction slices with owner approval, item by item (domain, persistence,
 use cases, Discogs provider, UI), each with green CI on its exact head.
+
+## Rockpedia ecosystem membership — owner-confirmed (2026-12-22)
+
+This repository is an active component of the **Rockpedia ecosystem**. The
+complete active component set is:
+
+- **Rockpedia** — central catalog/product.
+- **Auth-Gateway** — shared authentication component.
+- **MusicHub** — reusable music-provider integration and discovery component.
+- **AI-Gateway** — AI gateway component.
+- **Sentinel** — marketplace-monitoring component.
+
+This is an ecosystem-membership statement, not a claim that every component
+has a direct runtime dependency on every other component. Each repository
+retains its own product scope and authoritative project decisions; cross-repo
+dependencies and integration contracts must be explicit and verified.
+
+**Out of scope:** Forge is not part of the Rockpedia ecosystem or this
+ecosystem-governance scope. A possible future adaptation of Forge to shared
+practices would require a separate decision and does not make it a current
+member. Historical/reference repositories RockLibV2, RockLib-V1, RockLibNew
+and RockCatalog are not active ecosystem components.
+
+When consulting or updating cross-repository context, use this exact
+five-repository membership list. Do not infer membership from architectural
+similarity, shared tooling, or historical lineage.
