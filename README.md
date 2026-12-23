@@ -8,6 +8,22 @@ Sentinel is not tied to a single marketplace or item category. Its domain is:
 Workspace → Collections → Searches → Listings
 ```
 
+## Project progress overview
+
+**Estimated overall functional progress: 10%.** The platform foundation and solution structure are established; monitoring capabilities remain to be implemented.
+
+| Phase | Progress |
+|---|---:|
+| Platform and solution foundation | 100% |
+| Domain model and application use cases | 0% |
+| API and BFF | 0% |
+| Marketplace scanning and Worker | 0% |
+| Search provider adapters | 0% |
+| Web UI and notifications | 0% |
+| Public integration API and operations | 0% |
+
+See the [detailed project roadmap](docs/project-roadmap.md) for planned deliverables and acceptance criteria.
+
 ## Product behavior and domain rules
 
 - Each user owns one private Workspace. Collections, Searches, Listings and inbox activity are private to that user.
