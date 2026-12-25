@@ -118,3 +118,12 @@ and RockCatalog are not active ecosystem components.
 When consulting or updating cross-repository context, use this exact
 five-repository membership list. Do not infer membership from architectural
 similarity, shared tooling, or historical lineage.
+
+
+## Ecosystem SSE-only architecture adoption — documentation branch (2026-12-25)
+
+- Branch: `docs/adopt-sse-only-architecture-2026-12-25`, based on `master` at `a71460b4b57eedcbce89c3f3dd05332fc9dbf0c7`; proposed work is not integrated.
+- Added accepted ADR-005 adopting SSE as the exclusive transport for future one-way server-to-browser live updates. HTTP remains authoritative for commands and reads.
+- Sentinel's dashboard/inbox remain planned; this decision does not add an SSE endpoint or change functional roadmap progress. Future streams must enforce Workspace/user authorization and bounded lifecycle behavior.
+- Default-branch code search for `SignalR` returned no matches at the recorded base SHA. No SignalR migration or runtime implementation is claimed.
+- README, architecture index and roadmap link to ADR-005. No runtime code changed.
