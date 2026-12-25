@@ -58,6 +58,10 @@ Sentinel follows the sibling repository architecture:
 
 The accepted platform and database decisions are [ADR-001](docs/architecture/adr-001-platform-baseline.md) and [ADR-002](docs/architecture/adr-002-postgresql.md). The BFF/UI decision is [ADR-003](docs/architecture/adr-003-blazor-wasm-bff-auth-gateway.md).
 
+## Live UI updates
+
+The future activity dashboard and inbox will use SSE as the exclusive server-to-browser live-update transport when a concrete feature requires it. Commands and authoritative reads remain on HTTP; SignalR is rejected. This does not imply that an SSE endpoint is implemented in the current scaffold. See [ADR-005](docs/architecture/adr-005-live-ui-updates-sse.md).
+
 ## Solution structure
 
 The canonical solution is `Sentinel.slnx`, not `Sentinel.sln`. It contains seven application projects:
