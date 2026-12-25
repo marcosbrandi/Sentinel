@@ -13,13 +13,16 @@
 - Post-merge validation: [Validate Sentinel development scaffold workflow run #51427997099](https://github.com/marcosbrandi/Sentinel/actions/runs/51427997099) succeeded on the exact merge commit SHA above.
 - Automated source-branch cleanup: [workflow run #51428224297](https://github.com/marcosbrandi/Sentinel/actions/runs/51428224297) succeeded; a subsequent branch lookup confirmed that the adoption source branch is absent.
 
-## Proposed v1.5.0 upgrade
+## Adopted v1.5.0 baseline
 
-- **Published release alias:** [`v1.5.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0)
-- **Proposed authoritative governance commit:** [`40defd73fb4fbb11e5aa0f53969fd5989dab745b`](https://github.com/marcosbrandi/Repo-Governance/commit/40defd73fb4fbb11e5aa0f53969fd5989dab745b)
-- **New normative requirement:** [Decision 0007 — Verify GitHub workflow event identity](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/decisions/0007-github-workflow-event-identity.md), incorporated into [Normative Process Verification](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROCESS-VERIFICATION.md).
-- **Compatibility assessment:** additive operational guidance; no project-specific workflow, actor allowlist, permission, or security boundary is changed by this adoption proposal. Any local application remains subject to this repository's own review and authorization process.
-- **Adoption state:** proposed only. The v1.3.0 baseline remains the current adopted baseline until this project-owned PR is merged and its required exact-merge-SHA post-merge validation succeeds.
+- **Adopted release:** [`v1.5.0`](https://github.com/marcosbrandi/Repo-Governance/releases/tag/v1.5.0).
+- **Authoritative governance commit:** [`40defd73fb4fbb11e5aa0f53969fd5989dab745b`](https://github.com/marcosbrandi/Repo-Governance/commit/40defd73fb4fbb11e5aa0f53969fd5989dab745b).
+- **Normative requirement:** [Decision 0007 — Verify GitHub workflow event identity](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/decisions/0007-github-workflow-event-identity.md), incorporated into [Normative Process Verification](https://github.com/marcosbrandi/Repo-Governance/blob/40defd73fb4fbb11e5aa0f53969fd5989dab745b/docs/governance/PROCESS-VERIFICATION.md).
+- **Adoption PR:** [#20](https://github.com/marcosbrandi/Sentinel/pull/20) merged into `master`.
+- **Merge commit:** `ccb09eacdf9651fd5acf7bed4b574540c0f5749c`.
+- **Exact-merge-SHA validation:** [workflow run #51717026262](https://github.com/marcosbrandi/Sentinel/actions/runs/51717026262) completed successfully against the merge commit above.
+- **Source-branch cleanup:** [workflow run #51717163909](https://github.com/marcosbrandi/Sentinel/actions/runs/51717163909) completed successfully; the adoption source branch was confirmed absent.
+- **Status:** adopted and validated. This repository now records Repo-Governance v1.5.0 as its shared-process baseline.
 
 ## Applicable shared documents
 
