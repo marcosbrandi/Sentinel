@@ -55,6 +55,8 @@
 
 ## Phase 5 — Web UI and notifications
 
+The approved live-update transport for future one-way browser notifications is SSE + HTTP, as recorded in [ADR-005](architecture/adr-005-live-ui-updates-sse.md). No endpoint is implemented by this decision.
+
 - [ ] Implement activity dashboard and inbox states.
 - [ ] Implement Search and Collection management.
 - [ ] Implement Listing detail and user actions.
