@@ -127,3 +127,18 @@ similarity, shared tooling, or historical lineage.
 - Sentinel's dashboard/inbox remain planned; this decision does not add an SSE endpoint or change functional roadmap progress. Future streams must enforce Workspace/user authorization and bounded lifecycle behavior.
 - Default-branch code search for `SignalR` returned no matches at the recorded base SHA. No SignalR migration or runtime implementation is claimed.
 - README, architecture index and roadmap link to ADR-005. No runtime code changed.
+
+
+## Validated merged-branch cleanup harmonization — 2026-12-29
+
+- Proposed on branch `automation/validated-branch-cleanup-2026-12-29`; this work is not integrated until its pull request is merged.
+- The cleanup workflow now supports immediate post-merge validation, scheduled backfill of successful exact-SHA push validations, and controlled manual verification by validation run ID (manual mode defaults to dry-run).
+- Deletion is limited to one confirmed merged same-repository PR for the exact validated merge SHA. Open-PR heads, protected/retained branches, and source branches whose current head differs from the merged PR head are preserved.
+- No branch was deleted by this change. The workflow change itself requires review and exact-SHA CI before merge.
+
+
+## Branch cleanup PR validation — 2026-12-29
+
+- PR #24 is open against `master`; current proposed head: `7579d898e348b771b2335401597555783f289954`.
+- Exact-head GitHub Actions validation run [52579271357](https://github.com/marcosbrandi/Sentinel/actions/runs/52579271357) completed successfully.
+- This confirms the repository's configured CI for the PR head only. The cleanup workflow has not yet been merged or executed; no branch deletion is claimed.
